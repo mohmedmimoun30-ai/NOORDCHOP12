@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOORD CHOP - متجر الحسابات والجواهر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --secondary: #0a0a0a;
+            --accent: #ffd700;
+            --accent-blue: #1e90ff;
+            --text: #333333;
+            --light-text: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, #1e90ff, #ffd700);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--secondary);
+            color: var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: var(--primary);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+            color: #ddd;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--secondary);
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(30, 144, 255, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(30, 144, 255, 0.6);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg);
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .cta-button:hover::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Sections Common Styles */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+
+        /* Deals Section */
+        .deals {
+            background-color: var(--primary);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .deal-card {
+            background-color: var(--primary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: var(--secondary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .deal-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .deal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .deal-card:hover .deal-image img {
+            transform: scale(1.1);
+        }
+
+        .deal-content {
+            padding: 25px;
+        }
+
+        .deal-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .deal-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .deal-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .deal-features i {
+            color: var(--accent);
+        }
+
+        .deal-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .deal-button {
+            display: block;
+            text-align: center;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .deal-button:hover {
+            background: var(--gradient);
+            color: var(--secondary);
+        }
+
+        .sold-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+
+        .sold-badge span {
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 24px;
+            transform: rotate(-15deg);
+        }
+
+        /* Categories Section */
+        .categories {
+            background-color: #f8f9fa;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-tab {
+            padding: 12px 25px;
+            background-color: var(--primary);
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .category-tab.active {
+            background: var(--gradient);
+            color: var(--secondary);
+            border-color: transparent;
+        }
+
+        .category-tab:hover:not(.active) {
+            border-color: var(--accent-blue);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: var(--primary);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 30px;
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .category-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f8f9fa;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--primary);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 60px;
+            color: var(--accent);
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .rating {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--primary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-card {
+            background-color: var(--primary);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-size: 30px;
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-button:hover {
+            background: var(--gradient);
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animated.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .deals-grid,
+            .testimonial-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <h1>NOORD CHOP</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">الرئيسية</a>
+                    <a href="#deals">العروض</a>
+                    <a href="#categories">الحسابات</a>
+                    <a href="#about">عن المتجر</a>
+                    <a href="#testimonials">التقييمات</a>
+                    <a href="#contact">اتصل بنا</a>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/noordchop" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <div class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>NOORD CHOP</h2>
+                <p>متجرك الموثوق لشراء حسابات فري فاير، ببجي، نيتفليكس، وحسابات السوشيال ميديا بأفضل الأسعار في المغرب</p>
+                <a href="https://wa.me/212621922778" class="cta-button">تواصل معنا على الواتساب <i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/212621922778" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Deals Section -->
+    <section class="section deals" id="deals">
+        <div class="container">
+            <div class="section-title">
+                <h2>عروض اليوم 🔥</h2>
+            </div>
+            <div class="deals-grid">
+                <!-- Free Fire Account -->
+                <div class="deal-card animated">
+                    <div class="deal-badge">الأكثر طلباً</div>
+                    <div class="deal-image">
+                        <img src="https://images.unsplash.com/photo-1635863138275-d9b33299680a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Free Fire Account">
+                    </div>
+                    <div class="deal-content">
+                        <h3>حساب فري فاير VIP</h3>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> مستوى 70</li>
+                            <li><i class="fas fa-check"></i> 5000 جوهرة</li>
+                            <li><i class="fas fa-check"></i> 10 أسلحة نادرة</li>
+                            <li><i class="fas fa-check"></i> رخصة ذهبية</li>
+                        </ul>
+                        <div class="deal-price">120 درهم</div>
+                        <a href="https://wa.me/212621922778?text=أريد شراء حساب فري فاير VIP" class="deal-button">اشتري الآن</a>
+                    </div>
+                </div>
+
+                <!-- Free Fire Diamonds -->
+                <div class="deal-card animated">
+                    <div class="deal-badge">شحن سريع</div>
+                    <div class="deal-image">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Free Fire Diamonds">
+                    </div>
+                    <div class="deal-content">
+                        <h3>شحن جواهر فري فاير</h3>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> 1060 جوهرة</li>
+                            <li><i class="fas fa-check"></i> توصيل فوري</li>
+                            <li><i class="fas fa-check"></i> دفع عند الاستلام</li>
+                            <li><i class="fas fa-check"></i> ضمان استرجاع</li>
+                        </ul>
+                        <div class="deal-price">25 درهم</div>
+                        <a href="https://wa.me/212621922778?text=أريد شحن 1060 جوهرة فري فاير" class="deal-button">اطلب الآن</a>
+                    </div>
+                </div>
+
+                <!-- Netflix Account -->
+                <div class="deal-card animated">
+                    <div class="deal-badge">جديد</div>
+                    <div class="deal-image">
+                        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Netflix Account">
+                    </div>
+                    <div class="deal-content">
+                        <h3>حساب نيتفليكس بريميوم</h3>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> 4 شاشات</li>
+                            <li><i class="fas fa-check"></i> 6 أشهر ضمان</li>
+                            <li><i class="fas fa-check"></i> جودة 4K</li>
+                            <li><i class="fas fa-check"></i> متجدد تلقائياً</li>
+                        </ul>
+                        <div class="deal-price">60 درهم</div>
+                        <a href="https://wa.me/212621922778?text=أريد شراء حساب نيتفليكس بريميوم" class="deal-button">اشتري الآن</a>
+                    </div>
+                </div>
+
+                <!-- Sold Account -->
+                <div class="deal-card animated">
+                    <div class="deal-image">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="PUBG Account">
+                    </div>
+                    <div class="deal-content">
+                        <h3>حساب ببجي ملكي</h3>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> رويال باس</li>
+                            <li><i class="fas fa-check"></i> 20 زي نادر</li>
+                            <li><i class="fas fa-check"></i> مستوى 50</li>
+                            <li><i class="fas fa-check"></i> 3000 UC</li>
+                        </ul>
+                        <div class="deal-price">150 درهم</div>
+                        <a href="#" class="deal-button">اشتري الآن</a>
+                    </div>
+                    <div class="sold-badge">
+                        <span>مباع ❌</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>الحسابات المتوفرة</h2>
+            </div>
+            <div class="category-tabs">
+                <div class="category-tab active">جميع الحسابات</div>
+                <div class="category-tab">فري فاير</div>
+                <div class="category-tab">ببجي</div>
+                <div class="category-tab">نيتفليكس</div>
+                <div class="category-tab">السوشيال ميديا</div>
+            </div>
+            <div class="category-grid">
+                <!-- Free Fire Account -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>حسابات فري فاير</h3>
+                    <p>حسابات فري فاير مميزة بمستويات عالية وأسلحة نادرة</p>
+                    <div class="category-price">بدءاً من 50 درهم</div>
+                </div>
+
+                <!-- Free Fire Diamonds -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>شحن جواهر فري فاير</h3>
+                    <p>شحن جواهر فري فاير بأسعار مناسبة وسرعة في التوصيل</p>
+                    <div class="category-price">1000 جوهرة بـ 25 درهم</div>
+                </div>
+
+                <!-- PUBG Accounts -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>حسابات ببجي</h3>
+                    <p>حسابات ببجي برويال باس وأزياء نادرة</p>
+                    <div class="category-price">بدءاً من 70 درهم</div>
+                </div>
+
+                <!-- Netflix Accounts -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>حسابات نيتفليكس</h3>
+                    <p>حسابات نيتفليكس premium مدفوعة لمدة 6 أشهر</p>
+                    <div class="category-price">60 درهم</div>
+                </div>
+
+                <!-- Social Media Accounts -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h3>حسابات السوشيال ميديا</h3>
+                    <p>حسابات انستغرام، فيسبوك، تيك توك بمتابعين</p>
+                    <div class="category-price">بدءاً من 40 درهم</div>
+                </div>
+
+                <!-- PES Accounts -->
+                <div class="category-card animated">
+                    <div class="category-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>حسابات بيس / eFootball</h3>
+                    <p>حسابات بيس بمواصفات عالية ولاعبين أسطوريين</p>
+                    <div class="category-price">بدءاً من 55 درهم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن متجرنا</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>مرحباً بكم في <strong>NOORD CHOP</strong>، المتجر الرائد في بيع الحسابات الرقمية وشحن الجواهر بأفضل الأسعار في السوق المغربي.</p>
+                    <p>نحن نقدم مجموعة واسعة من الحسابات المميزة لألعابك المفضلة مثل فري فاير وببجي، بالإضافة إلى حسابات البث مثل نيتفليكس ومنصات السوشيال ميديا.</p>
+                    <p>جميع حساباتنا أصلية ومدعومة بضمان الاستبدال في حال وجود أي مشكلة. فريقنا متاح على مدار الساعة لتقديم أفضل خدمة عملاء.</p>
+                    <p>هدفنا تقديم أفضل الأسعار وخدمة راقية على مدار الساعة، مع الحفاظ على ثقة زبائننا التي بنيناها على مر السنين.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="عن المتجر">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>تقييمات العملاء ⭐</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animated">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        تجربة رائعة مع متجر NOORD CHOP، اشتريت حساب فري فاير وكان سليم 100%، والتوصيل كان فوريًا. أنصح الجميع بالتعامل معهم.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ي</div>
+                        <div class="author-info">
+                            <h4>يوسف المغربي</h4>
+                            <p>عميل منذ 3 أشهر</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animated">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        اشتريت حساب نيتفليكس وشحن جواهر فري فاير، الخدمة سريعة والأسعار مناسبة. فريق الدعم متجاوب جدًا.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h4>مريم التونسي</h4>
+                            <p>عميلة منذ شهرين</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animated">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        أفضل متجر اتعامل معه، الحسابات أصلية والضمان حقيقي. اشتريت 3 حسابات ولم أواجه أي مشكلة.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ع</div>
+                        <div class="author-info">
+                            <h4>عبدالله الجزائري</h4>
+                            <p>عميل منذ 5 أشهر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card animated">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>الواتساب</h3>
+                    <p>للطلبات والاستفسارات، تواصل معنا مباشرة على الواتساب</p>
+                    <a href="https://wa.me/212621922778" class="contact-button">0621-922778 <i class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <div class="contact-card animated">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>انستغرام</h3>
+                    <p>تابعنا على انستغرام لمشاهدة العروض والحسابات الجديدة</p>
+                    <a href="https://www.instagram.com/noordchop" class="contact-button">@noordchop <i class="fab fa-instagram"></i></a>
+                </div>
+
+                <div class="contact-card animated">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>للاستفسارات العامة والتعاون، راسلنا على البريد الإلكتروني</p>
+                    <a href="mailto:noordchop@example.com" class="contact-button">noordchop@example.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NOORD CHOP</h3>
+                    <p>متجرك الموثوق لشراء الحسابات الرقمية وشحن الجواهر بأفضل الأسعار في المغرب.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#deals">العروض</a></li>
+                        <li><a href="#categories">الحسابات</a></li>
+                        <li><a href="#about">عن المتجر</a></li>
+                        <li><a href="#testimonials">التقييمات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>الحسابات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">فري فاير</a></li>
+                        <li><a href="#">ببجي</a></li>
+                        <li><a href="#">نيتفليكس</a></li>
+                        <li><a href="#">انستغرام</a></li>
+                        <li><a href="#">بيس / eFootball</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><i class="fab fa-whatsapp"></i> 0621-922778</li>
+                        <li><i class="fab fa-instagram"></i> @noordchop</li>
+                        <li><i class="fas fa-envelope"></i> noordchop@example.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 NOORD CHOP</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animated');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Category tabs functionality
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // In a real implementation, you would filter the categories here
+                });
+            });
+
+            // Mobile menu toggle
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenu.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+    </script>
+</body>
+</html>
